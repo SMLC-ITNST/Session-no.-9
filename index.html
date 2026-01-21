@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Behavior - Topic 2</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Comic Neue', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+  background: linear-gradient(to bottom, #bbdefb, #e3f2fd);
+  color: #333;
+}
+
+/* Background layers */
+.background-img {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: url('https://images.unsplash.com/photo-1605902711622-cfb43c44304e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80') no-repeat center center;
+  background-size: cover;
+  opacity:0.25;
+  z-index:-4;
+}
+
+.background-overlay {
+  position: absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: url('https://images.unsplash.com/photo-1588776814546-27c61b3d5d1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080&q=80') no-repeat bottom right;
+  background-size:50%;
+  opacity:0.2;
+  z-index:-3;
+}
+
+.hands-img {
+  position: absolute;
+  bottom:0; left:0;
+  width:30%;
+  height:auto;
+  background: url('https://images.unsplash.com/photo-1586953208448-c85472b49b19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600&q=80') no-repeat bottom left;
+  background-size:contain;
+  opacity:0.2;
+  z-index:-2;
+}
+
+/* Animated geometric shapes */
+.geo-shape {
+  position:absolute;
+  z-index:-1;
+  opacity:0.15;
+  animation: float 12s infinite ease-in-out alternate;
+}
+
+.geo1 {
+  width:150px;
+  height:150px;
+  background:#0D47A1;
+  top:10%;
+  left:15%;
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+}
+
+.geo2 {
+  width:100px;
+  height:100px;
+  background:#D32F2F;
+  top:60%;
+  left:80%;
+  clip-path:polygon(0% 0%,100% 0%,50% 100%);
+}
+
+.geo3 {
+  width:120px;
+  height:120px;
+  background:#1976D2;
+  top:75%;
+  left:35%;
+  border-radius:50%;
+}
+
+.geo4 {
+  width:80px;
+  height:80px;
+  background:#FF7043;
+  top:20%;
+  left:70%;
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);
+}
+
+.geo5 {
+  width:90px;
+  height:90px;
+  background:#FFC107;
+  top:40%;
+  left:10%;
+  border-radius:15%;
+}
+
+@keyframes float {
+  0% { transform:translateY(0) rotate(0deg); }
+  50% { transform:translateY(-30px) rotate(20deg); }
+  100% { transform:translateY(0) rotate(0deg); }
+}
+
+/* Overlay container */
+.overlay {
+  position:relative;
+  min-height:100vh;
+  padding:60px 20px 150px 20px;
+  text-align:center;
+  background-color: rgba(255,255,255,0.85);
+  border-radius:20px;
+  margin:20px auto;
+  max-width:900px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  z-index:1;
+}
+
+h1 {
+  font-size:38px;
+  color:#0D47A1;
+  margin-bottom:25px;
+  text-shadow:1px 1px 4px rgba(0,0,0,0.2);
+}
+
+p.description {
+  font-size:18px;
+  line-height:1.7;
+  color:#333;
+  text-align:justify;
+  max-width:800px;
+  margin:0 auto 30px auto;
+}
+
+/* Button card style */
+.button-card {
+  background: linear-gradient(135deg, #0D47A1, #D32F2F);
+  border-radius:20px;
+  padding:25px;
+  margin:25px auto;
+  max-width:360px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.button-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow:0 12px 25px rgba(0,0,0,0.35);
+}
+
+.button-card a {
+  text-decoration:none;
+  color:white;
+  font-weight:700;
+  font-size:18px;
+  display:block;
+  padding:14px;
+  border-radius:12px;
+  background-color:#FF1744;
+  text-align:center;
+  transition: background-color 0.3s;
+}
+
+.button-card a:hover {
+  background-color:#D50000;
+}
+
+/* Footer */
+footer {
+  position: fixed;
+  bottom:10px;
+  left:20px;
+  font-size:12px;
+  color:#555;
+  text-align:left;
+  max-width:320px;
+  line-height:1.3;
+}
+
+@media (max-width:600px) {
+  h1 { font-size:28px; }
+  .overlay { padding:40px 15px 120px 15px; }
+  footer { font-size:10px; max-width:90%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-img"></div>
+<div class="background-overlay"></div>
+<div class="hands-img"></div>
+
+<div class="geo-shape geo1"></div>
+<div class="geo-shape geo2"></div>
+<div class="geo-shape geo3"></div>
+<div class="geo-shape geo4"></div>
+<div class="geo-shape geo5"></div>
+
+<div class="overlay">
+  <h1>Welcome to the Initial Training for New SMLC Therapists!</h1>
+
+  <p class="description">
+    Picture encountering two children engaged in the act of throwing objects, seemingly displaying the same behavior. Upon closer observation, however, a clear distinction emerges—one child throws objects to gain access to tangible items, while the other does so to attract attention.
+    <br><br>
+    This leads us to an important question: How can these subtle differences in behavior be accurately identified?
+    <br><br>
+    This scenario highlights the importance of conducting a <strong>Functional Behavior Assessment (FBA)</strong>, a process that helps us understand the function or purpose of behavior in order to design effective and ethical interventions.
+  </p>
+
+  <p class="description">
+    In this topic, we will define what Functional Behavior Assessment (FBA) is, discuss its importance, and explain how identifying the function of behavior guides effective behavior intervention planning.
+  </p>
+
+  <div class="button-card">
+    <a href="https://drive.google.com/file/d/1_Yq2Ceag9vnG0wtvUjUBIdAyJUIYr-id/preview"
+       target="_blank"
+       rel="noopener noreferrer">
+      Functional Behavior Assessment (FBA)
+    </a>
+  </div>
+</div>
+
+<footer>
+  Initial Training for New SMLC Therapists | 2026 // www.shapingmilestones.com<br>
+  SMLC Training Department<br>
+  This material is intended for SMLC Behavioral Therapy Inc. use only. Unauthorized use of this material without the consent of SMLC is prohibited.
+</footer>
+
+</body>
+</html>
